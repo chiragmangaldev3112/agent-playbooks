@@ -467,5 +467,19 @@
     "clones": 23,
     "views_uniques": 6,
     "clones_uniques": 16
+  },
+  {
+    "date": "2026-12-01",
+    "views": 8,
+    "clones": 5,
+    "views_uniques": 6,
+    "clones_uniques": 5
+  },
+  {
+    "date": "2026-12-02",
+    "views": 1,
+    "clones": 7,
+    "views_uniques": 1,
+    "clones_uniques": 6
   }
 ]
