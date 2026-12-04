@@ -10,6 +10,15 @@ immutable URL — see README.md's "Two different version numbers" section.
 This file exists mainly so the repo's Releases reflect real, distinct
 states of the installer rather than being empty.
 
+## Unreleased
+**No skill for the verification logs.** The generators for Claude Code
+Skills, Antigravity Skills and the Cursor rules turned every playbook file
+into a skill except the README, EXAMPLES, CHANGELOG and THIRD_PARTY files and
+the `examples`, `evals` and `reference` folders. The two `*-verification-log.md`
+files under `media/` are evidence records, not procedures, so they now stay
+out of the generated skills too (56 generated skills become 54 for the
+current content). `tests/install-smoke-test.sh` passes (48 checks).
+
 ## 2.5.1 — 2026-10-14
 **Fourth trusted release-signing key**, rotated in today. Releases from
 1.39.5 on are signed with it; the third key (which signed 1.32.0 through

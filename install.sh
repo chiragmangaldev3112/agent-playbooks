@@ -685,7 +685,7 @@ generate_claude_artifacts() {
     printf -- '---\nname: %s\ndescription: "%s"\n%s---\n\nFollow `%s` exactly, as written there.\n' \
       "$slug" "$desc" "$invoke_line" "$relpath" > "$skills_dir/$slug/SKILL.md"
     count=$((count + 1))
-  done < <(find "$pb_dir" -name "*.md" ! -name "README.md" ! -name "EXAMPLES.md" ! -name "CHANGELOG.md" ! -name "THIRD_PARTY.md" ! -path "*/examples/*" ! -path "*/evals/*" ! -path "*/reference/*" -print0)
+  done < <(find "$pb_dir" -name "*.md" ! -name "README.md" ! -name "EXAMPLES.md" ! -name "CHANGELOG.md" ! -name "THIRD_PARTY.md" ! -name "*-verification-log.md" ! -path "*/examples/*" ! -path "*/evals/*" ! -path "*/reference/*" -print0)
 
   # Fourth field is the tool list. roles.md's default access includes
   # editing files; only the two roles it marks read/run (Code Reviewer,
@@ -753,7 +753,7 @@ generate_cursor_artifacts() {
     printf -- '---\ndescription: "%s"\nalwaysApply: false\n---\n\nFollow `%s` exactly, as written there.\n' \
       "$desc" "$relpath" > "$rules_dir/$slug.mdc"
     count=$((count + 1))
-  done < <(find "$pb_dir" -name "*.md" ! -name "README.md" ! -name "EXAMPLES.md" ! -name "CHANGELOG.md" ! -name "THIRD_PARTY.md" ! -path "*/examples/*" ! -path "*/evals/*" ! -path "*/reference/*" -print0)
+  done < <(find "$pb_dir" -name "*.md" ! -name "README.md" ! -name "EXAMPLES.md" ! -name "CHANGELOG.md" ! -name "THIRD_PARTY.md" ! -name "*-verification-log.md" ! -path "*/examples/*" ! -path "*/evals/*" ! -path "*/reference/*" -print0)
   echo "Generated $count Cursor rules (.cursor/rules/*.mdc, Agent Requested mode --" >&2
   echo "Cursor semantically matches on 'description' the same way Claude Skills do)." >&2
   echo "AGENTS.md is also read natively by Cursor on its own, confirmed in its docs." >&2
@@ -777,7 +777,7 @@ generate_antigravity_artifacts() {
     printf -- '---\ndescription: "%s"\n---\n\nFollow `%s` exactly, as written there.\n' \
       "$desc" "$relpath" > "$skills_dir/$slug/SKILL.md"
     count=$((count + 1))
-  done < <(find "$pb_dir" -name "*.md" ! -name "README.md" ! -name "EXAMPLES.md" ! -name "CHANGELOG.md" ! -name "THIRD_PARTY.md" ! -path "*/examples/*" ! -path "*/evals/*" ! -path "*/reference/*" -print0)
+  done < <(find "$pb_dir" -name "*.md" ! -name "README.md" ! -name "EXAMPLES.md" ! -name "CHANGELOG.md" ! -name "THIRD_PARTY.md" ! -name "*-verification-log.md" ! -path "*/examples/*" ! -path "*/evals/*" ! -path "*/reference/*" -print0)
   echo "Generated $count Antigravity Skills (.agents/skills/*/SKILL.md)." >&2
   echo "Unlike Cursor/Codex CLI, Antigravity's own docs never confirm it reads" >&2
   echo "AGENTS.md automatically -- these generated Skills are the reliable path." >&2
