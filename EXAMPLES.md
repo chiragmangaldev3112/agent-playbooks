@@ -189,6 +189,46 @@ gets pruned, and a tool result never ends up separated from the call
 that produced it — if something genuinely can't be kept, that's said
 explicitly rather than silently dropped.
 
+### `quality/frontend-engineering-review.md`
+**Scenario:** a checkout page a customer says is unusable with a keyboard and slow on a phone.
+**You say:** "Review the checkout page's frontend engineering."
+**What happens:** lists the real states (empty cart, error, long address), runs an accessibility and a throttled performance audit on each and saves the output, then tabs through by hand and finds a modal that traps focus, which the automated run missed. Reports it above a small render cost, fixes it, and has a separate pass re-run the audits on a fresh browser profile.
+
+### `quality/api-design-review.md`
+**Scenario:** a partner API about to get a second client.
+**You say:** "Review our orders API before the partner integrates."
+**What happens:** calls each endpoint with good, bad, unauthenticated and someone-else's-id requests, finds a 200 response carrying an error body and a get-by-id route with no ownership check, and marks the proposed rename of one field as breaking with the affected clients found by searching the repo.
+
+### `quality/database-design-review.md`
+**Scenario:** a report query that got slow as the table grew.
+**You say:** "Why is the monthly report slow, and is the schema sound?"
+**What happens:** dumps the real schema, runs the engine's plan on production-like volume, finds a function wrapped around an indexed column forcing a full scan, adds the narrow fix, and notes that the backup has never been restored.
+
+### `quality/infrastructure-review.md`
+**Scenario:** a Terraform change that "just resizes a database."
+**You say:** "Review this infra change."
+**What happens:** reads the plan, not the source, sees the resize is a replacement of a stateful resource with no deletion protection, stops there and asks a human before anything is applied outside a scratch environment.
+
+### `quality/resilience-review.md`
+**Scenario:** a service that went down when a payment provider got slow.
+**You say:** "Make sure a slow dependency can't take this service down again."
+**What happens:** inventories every outbound call, finds an HTTP client with no timeout and retries in two layers, fixes both, then blocks the provider in a scratch environment and confirms checkout degrades to a clear message while the rest of the site keeps working.
+
+### `quality/change-impact-review.md`
+**Scenario:** a developer wants to change a shared date-formatting helper to drop seconds.
+**You say:** "Change formatTimestamp to omit seconds."
+**What happens:** searches the repo for the name, its re-exports and the string form, finds 14 callers plus a nightly export job that parses the output and a dashboard alert that matches the old format. Ranks the export job high because the failure would be silent, stops and asks before editing, then pins current behavior with a characterization test, adds the new format beside the old one, and has a separate pass repeat the search from scratch.
+
+### `quality/silent-failure-review.md`
+**Scenario:** a nightly import reports success but some customers are missing.
+**You say:** "Find where this import can fail without telling anyone."
+**What happens:** sweeps for empty catches, discarded results and fire-and-forget tasks, finds a broad catch that returns an empty list when the CRM call fails. In a scratch environment it makes the stub CRM return 500 and confirms the job still exits 0 and logs nothing. It then lets the error propagate with context and confirms the run now fails with a clear log line. A separate pass replays the fault and re-searches for the same pattern.
+
+### `quality/mcp-and-agent-review.md`
+**Scenario:** a team wants to give an agent a community MCP server that reads their tracker and posts comments.
+**You say:** "Review this MCP server and our agent before we connect it to the tracker."
+**What happens:** inventories the tools, finds the server uses one admin token for every user and that the agent reads public issues while holding private data and a comment-posting tool. In a scratch project it plants a marker instruction in an issue and watches the agent act on it. It recommends a scoped token, a confirmation on posting, a step and cost limit and a pinned server version, then asks before anything is connected and has a separate pass replay the probes.
+
 ### `quality/marketing-content-audit.md`
 **Scenario:** a founder asking for "an SEO audit" before a content push.
 **You say:** "Run an SEO audit on our marketing site."
@@ -200,6 +240,34 @@ crawler), validates every structured-data block against both Google's
 Rich Results Test and the Schema.org Validator rather than eyeballing
 the JSON-LD, and flags a GEO benchmark one of the sources cited as an
 unverified vendor claim instead of recommending it as settled fact.
+
+### `quality/architecture-decision-record.md`
+**Scenario:** a team picked a message broker six months ago and nobody remembers why.
+**You say:** "Write down why we chose this broker, and check it still holds."
+**What happens:** searches the repo, docs and tickets for an earlier record, finds none, drafts one with the real options (the one chosen, a managed alternative, doing nothing), checks the license and the measured throughput from the source, states the downsides accepted and a revisit trigger, and has a separate pass confirm every claim and link.
+
+### Reference files (`quality/reference/`)
+Not playbooks, so no routing of their own; they are read by the playbook that cites them.
+
+**Scenario:** an intermittent "deadlock detected" error in production.
+**You say:** "Orders sometimes fail with a deadlock error, find out why."
+**What happens:** `core/bug-fix.md` reproduces it first by running two transactions that update the same rows in opposite order, reads `reference/concurrency-and-transactions-standards.md` section 2 only, fixes the update order and adds a bounded retry for the deadlock error, then a separate pass reruns the two-transaction test.
+
+**Scenario:** a question about a technology nobody wrote a file for.
+**You say:** "Add Bluetooth pairing to the device app."
+**What happens:** the loop reads `reference/technology-index.md`, finds `wireless-iot-standards.md`, reads its BLE section (MTU, pairing, platform differences), and builds with a real-device test plan. For a topic the index lists as not covered, the agent says so, reads the official documentation for the exact version, and proves the claim on the running system instead of answering from memory.
+
+**Scenario:** reviewing a cloud change.
+**You say:** "Is this AWS setup production ready?"
+**What happens:** `quality/infrastructure-review.md` reads the plan, then holds it against `reference/cloud-standards.md` pillar by pillar (identity, network, recovery, cost) and reports each gap with the evidence.
+
+**Scenario:** a code review of a Flutter pull request.
+**You say:** "Review this Dart change."
+**What happens:** `quality/code-review.md` reads the diff, holds it against `reference/dart-flutter-standards.md` (a `BuildContext` used after an await, an undisposed controller, state created inside `build`), runs the analyzer and tests, and reports each finding with the line and the failing check.
+
+**Scenario:** setting up a new project's configuration and structure.
+**You say:** "Set up env config, constants and translations for the new Expo app."
+**What happens:** `core/feature-development.md` reads `reference/code-organization-standards.md` and `reference/react-native-expo-standards.md`, creates one typed config module validated at start with build profiles per environment and an example env file with no real values, moves literals into named constants, routes every visible word through the message catalog with a pseudo-locale check, wires dependencies in one composition root, and a separate pass confirms nothing private reaches the app bundle.
 
 ## Change types
 
@@ -438,6 +506,11 @@ considered for a different ask (AI-generated game music and facial
 animation) because their license status couldn't be confirmed from
 their own sources — a caveat wasn't treated as good enough to include
 them anyway.
+
+### `mapping/website-ui-replication.md`
+**Scenario:** a team wants a public site's layout and components rebuilt in their own stack and theme.
+**You say:** "Rebuild this page's UI in our design system, from this URL."
+**What happens:** extracts the page's real structure, tokens and assets into verified Markdown specs first (checking each against the live page), stops for your approval of the specs, then implements only the approved parts in your stack and theme, and has a separate pass compare screenshots at several viewports before anything is called done. Content and brand assets you do not own are flagged rather than copied.
 
 ## Media
 

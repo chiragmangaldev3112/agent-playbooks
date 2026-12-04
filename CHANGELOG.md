@@ -10,6 +10,213 @@ now prints the version it installed.
 
 Entries before 1.9.0 (2026-09-09) are kept in `CHANGELOG-archive.md` so this file stays under the skill importer's 200,000-byte limit.
 
+## 1.50.3 — 2026-12-04
+Fifth audit pass over the 1.50.x edits; open "verify" markers resolved where a source exists.
+
+- `mcp-and-agent-review.md`: restored the third-party server review (read it,
+  pin it, sandbox it, ask before connecting) that an earlier edit had dropped,
+  gave it a place in step 1, added the three-attempt stop and the regressing
+  evals rule to the process and rubric.
+- `silent-failure-review.md` and `change-impact-review.md`: replay failures
+  count toward the attempt limit; call-graph wording corrected.
+- `agent-and-mcp-engineering-standards.md`: restored caveats lost to trimming
+  (retry without double charge, failing eval blocks the change, safety eval
+  pass criterion, images in the egress rule).
+- Resolved from primary sources: PCI 8.4.2 and 10.5.1, GDPR Art. 17(3), 35(3)
+  and 44-49, the HIPAA rule's agenda status, Unity script order,
+  ScriptableObject persistence, IL2CPP and `link.xml`, Unreal GameMode,
+  PlayerController and HUD. Still marked verify: SOC 2 criteria detail and the
+  Latombe appeal outcome.
+
+## 1.50.2 — 2026-12-04
+Version-sensitive claims in the 1.50.0 additions checked against primary sources.
+
+- `database-products-standards.md`: PostgreSQL 19 and its support window,
+  MySQL 8.4 and 9.7 long-term-support lines and the upgrade rule, PgBouncer
+  prepared-statement default, ClickHouse insert and deduplication wording.
+- `agent-and-mcp-engineering-standards.md` and `mcp-and-agent-review.md`: the
+  2025-06-18, 2025-11-25 and 2026-07-28 MCP revisions compared (handshake,
+  sessions, discovery, authorization and client registration, Origin,
+  tool-error shape, annotation defaults) and the prompt-caching limits.
+- `game-engines-standards.md`: Godot, Unity 6 and Unreal 5 claims re-read in
+  the current docs; what could not be confirmed keeps its older stamp.
+- `compliance-and-regulated-data-standards.md`: HIPAA breach clocks and
+  retention, PCI SAQ A change and FAQ, the SOC 2 2027 exposure draft and
+  GDPR timings confirmed; claims no primary text confirmed stay marked verify.
+
+## 1.50.1 — 2026-12-04
+Independent audit of the 1.50.0 additions, plus an originality check.
+
+- Originality: every markdown file was compared, eight words at a time,
+  against the public ECC repository; the only shared phrases are standard
+  facts (WCAG contrast ratios, package manifest file names, a style-guide
+  title, a naming convention), not prose.
+- The three new playbooks gained the missing gates and exits: third-party
+  server review now comes before any probe, low-ranked silent failures are
+  listed as unverified, behavior-changing fixes wait for approval, loops
+  stop after three attempts, and a failing test after an edit is reverted.
+- Reference files: MCP revision differences and tool-error shape, prompt
+  caching limits, Predictive Back on API 36, Navigation 3, strong skipping,
+  Exposed 1.0 imports, Celery worker-lost behavior, PgBouncer prepared
+  statements, MySQL LTS wording, SAQ A-EP scope, and rollback warnings for
+  network changes applied to remote devices.
+
+## 1.50.0 — 2026-12-04
+Closed the remaining topic gaps: regulated data, framework depth, database products, networks, games, agents.
+
+Three playbooks under `quality/`, each with the full template, a model-tier
+paragraph, routing from the engineering loop and a worked example:
+`change-impact-review.md` (callers, data, config and outside consumers before
+editing shared code), `silent-failure-review.md` (swallowed errors and hidden
+fallbacks, proven by forcing the fault) and `mcp-and-agent-review.md` (MCP
+servers and tool-calling agents: tool design, auth, injection, budgets, evals).
+
+Nine reference files under `quality/reference/`, written from primary sources
+and fact-checked by a second pass: `compliance-and-regulated-data-standards.md`
+(HIPAA, PCI DSS, SOC 2, GDPR as engineering controls),
+`jvm-frameworks-standards.md`, `android-architecture-standards.md`,
+`node-frameworks-and-orm-standards.md`, `python-web-frameworks-standards.md`,
+`database-products-standards.md` (PostgreSQL, MySQL, ClickHouse),
+`network-engineering-standards.md`, `game-engines-standards.md` and
+`agent-and-mcp-engineering-standards.md`. `technology-index.md` maps each.
+
+## 1.49.1 — 2026-12-04
+Fourth audit pass: reference fixes re-checked, flow diagrams completed.
+
+- Reference files: a second independent fact-check corrected MongoDB
+  concern precedence, `$limit` after `$sort` and the 6.0 disk-spill
+  default; the PyTorch `weights_only` caveat (CVE-2025-32434); SQLite table
+  rebuild with foreign keys off; Redis stream reclaim and ACLs; RabbitMQ
+  ordering; the rebalance test in `messaging-standards.md`; retry rules
+  (idempotent, not just safe); cache delete-after-commit; sanitizers
+  (TSan separate); the Flask/uvicorn note; broken or doubled references and
+  footers. Older reference files now link to the newer ones.
+- Flow diagrams: every playbook flow now shows its ask-first gates with a
+  declined edge, its independent-verification step with a failure edge, and
+  its stop conditions (core, change-types, autonomy, safety, quality,
+  project, mapping, media).
+- `safety/sensitive-data.md` gained a non-production-copies step; wording
+  that cited `AGENTS.md` rule 5 for actions it does not list now says so.
+- `maintainer/deepcheck.py` and `maintainer/prosecheck.py`: the structure
+  and prose checks used in the audits, now in the repo.
+
+## 1.49.0 — 2026-12-04
+Closed the engineering-review, language and framework gaps.
+
+Six playbooks under `quality/`, each with the full template, a model-tier
+paragraph and a worked example: `frontend-engineering-review.md`
+(accessibility, performance, state structure, browser-side security),
+`api-design-review.md` (contract, errors, pagination, idempotency,
+versioning, breaking-change classification), `database-design-review.md`
+(integrity, query plans on realistic volume, transactions, lifecycle and a
+timed restore), `infrastructure-review.md` (review from the plan output,
+identity, network, drift, recovery, pipelines), `resilience-review.md`
+(deadlines, retries, isolation, overload, shutdown, proven by fault
+injection) and `architecture-decision-record.md` (context, real options,
+decision, consequences, supersede rather than rewrite).
+
+Thirty-three reference files under `quality/reference/`, none of them
+skills: coding standards (`frontend-standards.md`, `backend-standards.md`,
+`mobile-standards.md`, `ui-ux-design-standards.md`,
+`web-platform-standards.md`, `oop-and-design-principles-standards.md`,
+`code-organization-standards.md`), data and concepts
+(`database-concepts-standards.md`, `concurrency-and-transactions-standards.md`
+for deadlocks, isolation and locking, `redis-standards.md`,
+`search-engine-standards.md`, `cs-fundamentals-standards.md`), devices and
+infrastructure (`wireless-iot-standards.md`, `cloud-standards.md`,
+`container-and-kubernetes-advanced-standards.md`,
+`shell-and-devops-tooling-standards.md`), languages and frameworks
+(`python-standards.md`, `typescript-javascript-standards.md`,
+`java-kotlin-standards.md`, `go-standards.md`, `dotnet-csharp-standards.md`,
+`swift-ios-standards.md`, `dart-flutter-standards.md`,
+`react-native-expo-standards.md`, `systems-languages-standards.md`,
+`php-ruby-standards.md`, `wordpress-cms-standards.md`,
+`xml-and-config-formats-standards.md`, `functional-and-niche-languages-standards.md` for Scala, Elixir, Haskell, R, Julia, Lua and Perl), data and machine learning (`data-engineering-standards.md`, `ml-engineering-standards.md`), `embedded-firmware-standards.md` and `technology-index.md`, which maps
+a topic to its file and gives the method for a technology with none.
+Playbooks link the references they use; README lists every file.
+
+Figures and version facts checked against official documentation in
+December 2026 (W3C WCAG 2.2, web.dev, PostgreSQL, Elastic, Redis, AWS and
+Azure well-architected, Kubernetes, Docker, React Native, Expo, Next.js,
+Angular, .NET, Go, Java, Swift, Dart, OWASP, WordPress). Written from
+scratch from general engineering practice; no text taken from any other
+project.
+
+Audit fixes. Five independent auditors read every playbook end to end and
+two fresh agents test-drove the new API and database playbooks on a real
+codebase. Guard scripts: `block-dangerous.sh` now also blocks `git -C <dir>
+push --force` and `git -c k=v push -f`, `TRUNCATE` without the `TABLE`
+keyword, and `dd` or redirects to macOS `/dev/disk*` and `/dev/rdisk*`;
+`detect-secrets.sh` now matches AWS temporary `ASIA` keys and encrypted
+private-key blocks; nine new evals cover them (292 in total). Docs: safety
+guard docs list the remaining gaps instead of overstating coverage and now
+document `.never-commit`; `mission-mode.md` ties full-lights-out pushes and
+deploys to a durable written grant and adds a stop note and cycle cap; the
+`tools:` list is described as per-tool, not per-path, in the blind-build and
+requirements-store playbooks; confirmation gates were added before rollbacks,
+fault injection, live calls, installs, full-screen recording and replicating
+sign-in pages; wrong or stale claims were corrected (audio size per hour,
+`uv audit`, `terraform plan` not being read-only, citations that pointed at the
+wrong step or at names that do not exist); the API and database playbooks
+gained a static-review mode, a sampling rule, a severity rubric and
+embedded-database guidance.
+
+Second audit pass, covering the rest of what the auditors raised: flow
+diagrams now show the independent-verification, confirmation and stop nodes
+that the process steps require (bug-fix, feature-development, finish-work,
+incident-response, release, refactoring, issue-triage, engineering-loop);
+vague windows and thresholds got numbers (30 minutes or one traffic cycle,
+five runs with the median, five citations or 20 percent, seven days of zero
+reads, 400 percent zoom, more than three render-blocking requests); gates
+before live database and API calls, untrusted pull-request test runs,
+documented deploy commands, fault injection and submits in exploratory
+testing; wrong tool claims corrected (Search Console reports, Dependabot
+pagination, OSV batch results, `uv audit`); and the architecture-decision
+playbook now keeps a record `proposed` until a human decides.
+
+Third pass. The repeated model-tier paragraph now lives once in
+`autonomy/roles.md` ("The standard wording, written once") and each playbook
+keeps only its own step mapping; `project/project-bootstrap.md` steps 6 and 8
+are split into lettered sub-steps; the README documents the three script path
+forms and the base each one is relative to; `safety/config-protection.md` no
+longer states a dated claim about one tool's hook events and says to check
+the current documentation instead. The two `media/*-verification-log.md`
+files are evidence records, not skills: the public installer now skips them.
+
+Fourth pass, from a second independent audit of every playbook. Guard
+scripts: `block-dangerous.sh` now blocks `rm -r` (recursive without `-f`) on
+root and home paths, and `detect-secrets.sh` matches PGP private key blocks
+(296 evals). Safety docs list the remaining gaps (for example `git push
+--mirror`, `TRUNCATE ... CASCADE`, `git clean -fdx`) and describe
+`.never-commit` exactly (literal prefix, no globs). `autonomy/mission-mode.md`
+no longer lets a grant waive the confirm-before-destructive rule: full-lights-out
+now removes only the per-step pause on its own branch. `roles.md` and the
+blind-build and requirements-store playbooks say a tools list removes whole
+tools and cannot scope a folder. Flow diagrams, step numbering and citations
+were corrected where the earlier fixes had left them stale (bug-fix and
+feature-development put the independent check before the report; incident
+response, issue-triage, release, refactoring, security-review, database
+design review, code review and others); `project-bootstrap.md` and several
+mapping and media playbooks gained ask-first gates and correct pointers; path
+prefixes that were missing `../` were fixed.
+
+Fifth pass, from a third audit of every playbook and a first audit of the new
+reference files. Reference files: stale or overstated facts corrected (AWS App
+Runner and Azure Cache for Redis lifecycle, Pod QoS and PodDisruptionBudget
+behavior, a Kubernetes default-deny egress warning, tfsec deprecation, TLS
+pinning rollout risk, HTTP method semantics and CORS credentials, Next.js
+`proxy.ts`, Angular zoneless status, Java virtual-thread pinning in JDK 24,
+Go timer and GOMAXPROCS changes, FluentAssertions licensing, Lua sandbox
+allowlist, Akka licence, SQLite table-rebuild foreign-key handling, isolation
+levels by engine, password hashing and nonce guidance, safe model formats).
+Playbooks: flow diagrams gained the missing edges and gates the process steps
+require (finish-work, clarify, dependency-upgrades, incident-response,
+performance, release, receiving-code-review, security-review,
+vulnerability-watch, architecture-review, docs-sync, exploratory-qa and the
+mapping and media playbooks), the confirmation gates were tightened for
+commits, guard tests and production data copies, and several wrong
+citations, false quoted phrases and path prefixes were fixed.
+
 ## 1.48.2 — 2026-11-04
 Added `EXAMPLES.md` worked examples for `quality/marketing-content-audit.md`
 and `mapping/game-dev-ai-tooling-reference.md` (both added in 1.48.0,
