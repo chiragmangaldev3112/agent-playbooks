@@ -10,6 +10,16 @@ immutable URL — see README.md's "Two different version numbers" section.
 This file exists mainly so the repo's Releases reflect real, distinct
 states of the installer rather than being empty.
 
+## 2.5.3 — 2026-12-04
+**Fifth trusted release-signing key**, rotated in today. Releases from
+1.50.3 on are signed with it. The fourth key (which signed 1.39.5 through
+1.50.2) stays listed, since those releases must stay installable; its private
+half is no longer available to the maintainer, which is why the key rotated.
+Update the installer before fetching 1.50.3: an installer older than 2.5.3
+correctly refuses a release signed by a key it does not know, with "release
+manifest signature verification failed." Fingerprint:
+`SHA256:dzE0EywRnQdEslJZ00ETi0H88TNm7GOwFk2jyERXe9w`.
+
 ## 2.5.2 — 2026-12-04
 **No skill for the verification logs.** The generators for Claude Code
 Skills, Antigravity Skills and the Cursor rules turned every playbook file

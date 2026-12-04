@@ -314,11 +314,13 @@ Here's exactly how:
 
 You don't need to do anything for this — it runs on every install. To
 check it yourself: the public keys are the `ALLOWED_SIGNERS` lines near the
-top of `install.sh` (four: the original key, the one from the 2026-09-29
+top of `install.sh` (five: the original key, the one from the 2026-09-29
 rotation, the one rotated in on 2026-10-06 that signed releases from 1.32.0
-through 1.39.4, and the one rotated in on 2026-10-14 that signs releases
-from 1.39.5 on, with fingerprint `SHA256:+It7ItlCgVSSOIgCbIMneVnms0E3uknzeXfQIBdOv0k`;
-you can confirm it with `ssh-keygen -lf` on the key), and the verification
+through 1.39.4, the one rotated in on 2026-10-14 that signed releases from
+1.39.5 through 1.50.2, and the one rotated in on 2026-12-04 that signs
+releases from 1.50.3 on, with fingerprint
+`SHA256:dzE0EywRnQdEslJZ00ETi0H88TNm7GOwFk2jyERXe9w`; you can confirm it with
+`ssh-keygen -lf` on the key), and the verification
 logic is the block right before any file gets copied into your project.
 
 <details>
