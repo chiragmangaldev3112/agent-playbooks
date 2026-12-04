@@ -476,6 +476,12 @@ you'd say, here's what happens" example for every single one, see
 (and to install an older one on purpose), see
 **[CHANGELOG.md](CHANGELOG.md)**.
 
+Alongside the playbooks, the install carries a set of lookup files under
+`quality/reference/` (56 at this version: languages, frameworks, databases,
+cloud, networks, compliance, agents and more, plus a `technology-index.md`
+that says which one to read). They are reference text the playbooks link to,
+not playbooks, and they do not become skills.
+
 <details open>
 <summary>🎯 <strong>Core</strong> — start every task here</summary>
 
@@ -512,6 +518,15 @@ you'd say, here's what happens" example for every single one, see
 | `quality/writing-style.md` | Commit messages, PR descriptions, and reports that read like someone who understands the change; links to [github.com/blader/humanizer](https://github.com/blader/humanizer) for a deeper catalog of the same patterns, as an optional follow-up, not a dependency |
 | `quality/marketing-content-audit.md` | SEO, technical SEO, schema/structured-data, copywriting, and GEO (generative-engine/AI-search visibility) audit of a site or piece of content — five sections of one file, each tied to a real fetch or an official tool's output (Google's Rich Results Test, the Schema.org Validator, Lighthouse CI, Search Console), not a generic checklist |
 | `quality/token-efficiency.md` | A repo-wide discipline, not a task type: read narrow, reuse before regenerating, summarize before carrying forward, and the invariants for shrinking a long session without losing evidence |
+| `quality/frontend-engineering-review.md` | Review a web UI's engineering: component and state structure, accessibility, page speed, bundle size, browser-side security and phone behavior |
+| `quality/api-design-review.md` | Design or review an API, webhook or event contract: shape, errors, pagination, idempotency, versioning, and which changes break callers |
+| `quality/database-design-review.md` | Review a schema, indexes, query plans, transactions, migrations and data lifecycle, on a scratch copy where plans are run |
+| `quality/infrastructure-review.md` | Review infrastructure as code, containers, Kubernetes, pipelines, environments and recovery from the plan, never applying to shared systems without a human |
+| `quality/resilience-review.md` | Deadlines, retries, overload, shutdown and degraded modes, proven by injecting the fault in a scratch environment |
+| `quality/architecture-decision-record.md` | Write, review or supersede a decision record: context, options, decision, consequences, with the owner choosing |
+| `quality/change-impact-review.md` | Before editing shared code, a schema or a contract: find callers, data, config and outside consumers, rank the blast radius, choose tests first |
+| `quality/silent-failure-review.md` | Find swallowed errors, empty catches, ignored results and fallbacks that hide failure, each proven by forcing the fault |
+| `quality/mcp-and-agent-review.md` | Build, adopt or review an MCP server or tool-calling agent: tool design, auth, prompt injection, budgets, evals, and vetting a third-party server |
 
 </details>
 
@@ -574,6 +589,7 @@ you'd say, here's what happens" example for every single one, see
 | `mapping/codebase-mapping.md` | Document a codebase module by module from real dependency structure, then optionally generate a skill/agent per module |
 | `mapping/database-mapping.md` | Document a database table by table from the real schema and code usage, then optionally generate a skill/agent per table |
 | `mapping/third-party-api-integration.md` | Analyze and test a third-party API for real (env-var credentials only, never handled or logged), then optionally map it onto your own schema |
+| `mapping/website-ui-replication.md` | Clone, template or merge a website's UI into your own stack: extract to verified Markdown specs first, implement only after approval |
 | `mapping/game-dev-ai-tooling-reference.md` | Evaluate AI-assisted game-dev tooling before installing it — credited, license- and risk-checked reference to community MCP bridges for Godot and Unreal Engine, and the Claude Code Game Studios template; none bundled, none endorsed as official or secure by default. Two other tools considered for this file were deliberately left out over unresolved license status |
 
 </details>
