@@ -22,6 +22,8 @@
 
 <p align="center"><strong>Portable engineering workflows for AI coding agents.</strong></p>
 
+<p align="center"><sub>🌐 English &nbsp;•&nbsp; <a href="docs/README.zh-CN.md">简体中文</a></sub></p>
+
 <p align="center">
   Give your agent a repeatable process — reproduce a bug before fixing it,
   write a test before building a feature, verify a change independently,
