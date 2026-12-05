@@ -62,6 +62,11 @@ curl.exe -fsSL https://raw.githubusercontent.com/chiragmangaldev3112/agent-playb
 
 More Windows options (Git Bash, WSL): [Windows](#windows).
 
+**Without playbooks:** the agent guesses at the cause, edits code, says "fixed", and grades its own work.
+**With playbooks:** it reproduces the bug with a failing test first, fixes it, then a separate verification pass has to confirm the result before it can say "done". Destructive commands (recursive deletes, force-pushes, dropping database tables) are blocked outright.
+
+Same 58 playbooks for Claude Code, Cursor, Codex, Copilot, Gemini CLI and more. No account, no token, one script. If it saves you one bad agent session, a ⭐ helps others find it.
+
 💬 Then ask your agent: *"Fix this bug — reproduce it first, write a
 regression test, implement the fix, and verify the result."*
 
