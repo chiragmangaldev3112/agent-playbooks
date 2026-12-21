@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-20T12:36:05.275410+00:00",
+  "generated_at": "2026-12-21T15:45:39.924446+00:00",
   "window_14d": {
-    "views": 54,
-    "views_uniques": 24,
-    "clones": 227,
-    "clones_uniques": 128
+    "views": 31,
+    "views_uniques": 22,
+    "clones": 228,
+    "clones_uniques": 129
   },
   "all_time_retained": {
     "since": "2026-09-25",
-    "views": 793,
-    "clones": 10144
+    "views": 794,
+    "clones": 10155
   }
 }
